@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>منصة الامتحان الشامل — علم البيئة والسكان وحقوق الإنسان</title>
+<style>
+  :root {
+    --primary: #0f5c5c;
+    --primary-dark: #0a4040;
+    --primary-light: #e8f3f2;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --bg: #f3f7f6;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #d5e2e0;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --bad: #b91c1c;
+    --bad-bg: #fee2e2;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 92, 92, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    direction: rtl;
+    text-align: right;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .topbar {
+    background: linear-gradient(125deg, #0b3f3f 0%, #0f5c5c 55%, #155e75 100%);
+    color: #fff;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  }
+  .topbar-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 15.5px;
+    margin: 0;
+    line-height: 1.25;
+  }
+  .brand small {
+    font-size: 11.5px;
+    color: #d6ecea;
+    display: block;
+  }
+  .nav-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: inherit;
+  }
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.22); }
+  .nav-btn.active {
+    background: #fff;
+    color: var(--primary-dark);
+    border-color: #fff;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 980px;
+    margin: 18px auto 40px;
+    padding: 0 14px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Hero Welcome */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  @media (max-width: 720px) {
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+  .hero-title {
+    font-size: 22px;
+    color: var(--primary-dark);
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 14px;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .stat-chip {
+    background: var(--primary-light);
+    border: 1px solid #c9e1de;
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .stat-chip strong {
+    display: block;
+    color: var(--primary);
+    font-size: 17px;
+  }
+  .stat-chip span {
+    font-size: 11.5px;
+    color: #365656;
+  }
+
+  /* Form controls */
+  .field {
+    margin-bottom: 12px;
+  }
+  .field label {
+    display: block;
+    font-weight: 700;
+    font-size: 13.5px;
+    margin-bottom: 5px;
+    color: var(--primary-dark);
+  }
+  .input, .select {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1.5px solid #c4d6d3;
+    font-size: 14.5px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.18s;
+  }
+  .input:focus, .select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 92, 92, 0.12);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #b45309; }
+  .btn-outline {
+    background: #fff;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+  }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-soft {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+  .btn-danger { background: var(--bad); color: #fff; }
+  .btn-full { width: 100%; }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  @media (max-width: 560px) {
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+  .mode-card {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+    cursor: pointer;
+    transition: all 0.16s;
+    background: #fbfdfd;
+  }
+  .mode-card:hover { border-color: var(--primary); background: var(--primary-light); }
+  .mode-card.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 0 0 2px rgba(15, 92, 92, 0.16);
+  }
+  .mode-card h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--primary-dark); }
+  .mode-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+  /* Exam HUD */
+  .exam-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .student-tag {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 5px 11px;
+    border-radius: 20px;
+  }
+  .timer-pill {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #92400e;
+    background: var(--accent-light);
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid #f5d07a;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 9px;
+    background: #e2ecea;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .q-meta {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 16px;
+  }
+  .tag-lec { background: var(--primary-light); color: var(--primary-dark); }
+  .tag-type { background: #e0f2fe; color: #075985; }
+  .tag-trap { background: var(--bad-bg); color: var(--bad); }
+
+  .q-text {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 14px;
+    line-height: 1.55;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: right;
+    background: #fff;
+    border: 1.6px solid #cbd9d7;
+    border-radius: 11px;
+    padding: 12px 14px;
+    font-size: 14.5px;
+    font-family: inherit;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); background: #f4faf9; }
+  .opt-btn.chosen {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #eef3f2;
+    color: var(--primary-dark);
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-btn.chosen .opt-key {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .q-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .q-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 12px;
+  }
+  .q-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .q-dot.answered { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+  .q-dot.current { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  /* Results */
+  .result-banner {
+    background: linear-gradient(130deg, #0b3f3f 0%, #0f5c5c 65%, #155e75 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .score-ring {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    border: 5px solid #fbbf24;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+  }
+  .score-ring strong { font-size: 26px; line-height: 1.1; }
+  .score-ring span { font-size: 12px; color: #fde68a; }
+  .receipt-box {
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 12.5px;
+    color: #334155;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .review-item.ok { border-inline-start: 4px solid var(--ok); }
+  .review-item.bad { border-inline-start: 4px solid var(--bad); }
+  .review-expl {
+    margin-top: 6px;
+    background: #fef8ec;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 13px;
+    color: #452906;
+  }
+
+  /* Breakdown bars */
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .bar-lbl { width: 38%; font-weight: 600; }
+  .bar-track { flex: 1; height: 11px; background: #e2e8f0; border-radius: 10px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--primary); border-radius: 10px; }
+  .bar-val { width: 15%; text-align: left; font-weight: 800; color: var(--primary-dark); }
+
+  /* Essay Cards */
+  .essay-item {
+    border: 1px solid var(--border);
+    border-inline-start: 4px solid var(--primary);
+    border-radius: 10px;
+    margin-bottom: 11px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .essay-head {
+    width: 100%;
+    text-align: right;
+    background: #f4f9f8;
+    border: none;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .essay-body {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13.8px;
+    line-height: 1.7;
+  }
+
+  /* Admin Table */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 560px;
+  }
+  th {
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 10px;
+    text-align: right;
+  }
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  tbody tr:nth-child(even) { background: #f8fbfa; }
+
+  .code-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-family: ui-monospace, monospace;
+    font-size: 11.5px;
+    direction: ltr;
+    text-align: left;
+    overflow-x: auto;
+    white-space: pre;
+    margin: 8px 0;
+  }
+
+  /* Toast & Modal */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .toast.show { opacity: 1; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 90;
+    padding: 16px;
+  }
+  .modal-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.22);
+  }
+  .modal-box h3 { margin: 0 0 8px; color: var(--primary-dark); }
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 14px;
+  }
+  .badge-lock {
+    display: inline-block;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">🌿</div>
+      <div>
+        <h1>علم البيئة والسكان وحقوق الإنسان</h1>
+        <small>منصة الامتحان الشامل وبنك الأسئلة المقالية</small>
+      </div>
+    </div>
+    <nav class="nav-pills">
+      <button class="nav-btn active" id="navHome">الرئيسية</button>
+      <button class="nav-btn" id="navEssay">الأسئلة المقالية</button>
+      <button class="nav-btn" id="navAdmin">دخول الإدارة</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HOME / START VIEW -->
+  <section id="viewHome">
+    <div class="card">
+      <div class="hero-grid">
+        <div>
+          <h2 class="hero-title">جاهز تختبر نفسك في المنهج كله؟</h2>
+          <p class="hero-sub">اكتب اسمك وابدأ الامتحان الشامل المبني على المحاضرات الثماني وملف المراجعة النهائية. بعد التسليم ستظهر نتيجتك وتفاصيل إجاباتك فوراً.</p>
+          <div class="stat-row">
+            <div class="stat-chip"><strong id="totalBankCount">90</strong><span>سؤال تفاعلي</span></div>
+            <div class="stat-chip"><strong>8</strong><span>أسئلة مقالية بالنص</span></div>
+            <div class="stat-chip"><strong>8</strong><span>محاضرات كاملة</span></div>
+          </div>
+        </div>
+        <div style="background:#f5faf9;border:1px solid #cce0dd;border-radius:12px;padding:15px;">
+          <div class="field">
+            <label for="studentName">الاسم بالكامل (مطلوب) *</label>
+            <input type="text" id="studentName" class="input">
+          </div>
+          <div class="field">
+            <label for="lectureFilter">نطاق الامتحان</label>
+            <select id="lectureFilter" class="select">
+              <option value="ALL">الامتحان الشامل (كل المحاضرات 1–8)</option>
+              <option value="1">المحاضرة 1: علم السكان ومقاييسه</option>
+              <option value="2">المحاضرة 2: السكان والسياسات في مصر</option>
+              <option value="3">المحاضرة 3: السكان والتنمية ونظرياتها</option>
+              <option value="4">المحاضرة 4–6: البيئة والمشكلات البيئية</option>
+              <option value="7">المحاضرة 7: التلوث والتغيرات المناخية</option>
+              <option value="8">المحاضرة 8: حقوق الإنسان</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-full" id="startExamBtn">ابدأ الامتحان الآن 🚀</button>
+        </div>
+      </div>
+
+
+    </div>
+
+
+  </section>
+
+  <!-- EXAM VIEW -->
+  <section id="viewExam" class="hidden">
+    <div class="card">
+      <div class="exam-hud">
+        <div class="student-tag" id="hudStudent">الطالب: —</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="tag tag-lec" id="hudProgressText">سؤال 1 من 90</span>
+          <span class="timer-pill" id="hudTimer">⏱ 30:00</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+      <div class="q-meta">
+        <span class="tag tag-lec" id="qLecture">—</span>
+        <span class="tag tag-type" id="qType">—</span>
+        <span class="tag tag-trap hidden" id="qTrap">⚠️ فخ امتحان!</span>
+      </div>
+
+      <p class="q-text" id="qText">—</p>
+
+      <div class="options-list" id="optionsList"></div>
+
+
+      <div class="q-actions">
+        <button class="btn btn-outline" id="prevBtn">السابق</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-accent" id="submitExamBtn">تسليم الامتحان وإنهاء</button>
+          <button class="btn btn-primary" id="nextBtn">التالي</button>
+        </div>
+      </div>
+
+      <div class="q-dots" id="qDots"></div>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="viewResult" class="hidden">
+    <div class="result-banner">
+      <div class="score-ring">
+        <strong id="resPercent">0%</strong>
+        <span id="resFraction">0 / 0</span>
+      </div>
+      <h2 id="resGrade" style="margin:0 0 4px;">—</h2>
+      <p id="resStudentLine" style="margin:0;color:#d6ecea;font-size:14px;">—</p>
+    </div>
+
+    <div class="receipt-box">
+      <span>🔐 <strong>كود التحقق (مقفل):</strong> <code id="resHash">—</code></span>
+      <span>🕒 <strong>الوقت:</strong> <span id="resTime">—</span></span>
+      <span id="resSyncStatus">💾 تم الحفظ محلياً</span>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px;color:var(--primary-dark);">تحليل الأداء حسب المحاضرة</h3>
+      <div id="resBreakdown"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h3 style="margin:0;color:var(--primary-dark);">مراجعة الإجابات التفصيلية</h3>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline" id="retakeBtn">إعادة الامتحان</button>
+          <button class="btn btn-primary" id="backHomeBtn">الرئيسية</button>
+        </div>
+      </div>
+      <div id="resReviewList"></div>
+    </div>
+  </section>
+
+  <!-- ESSAY QUESTIONS VIEW (VERBATIM) -->
+  <section id="viewEssay" class="hidden">
+    <div class="card">
+      <h2 style="margin:0 0 6px;color:var(--primary-dark);">الأسئلة المقالية (إجابتك بأسلوبك)</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px;">مش شرط تكتب الإجابة بالنص الحرفي — المهم توصّل الفكرة والعناصر الأساسية. تقدر تكتب إجابتك بنفسك وتقيّمها تلقائياً حسب الأفكار المفتاحية، أو تفتح الإجابة النموذجية للمراجعة.</p>
+      <div id="essayContainer"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN / RESULTS LEDGER VIEW -->
+  <section id="viewAdmin" class="hidden">
+    <div class="card" id="adminLockCard" style="max-width:440px;margin:20px auto;text-align:center;">
+      <div style="font-size:36px;margin-bottom:6px;">🔒</div>
+      <h2 style="margin:0 0 6px;color:var(--primary-dark);">لوحة تحكم الإدارة</h2>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:13.5px;">هذه الصفحة مخصصة للمشرف فقط لعرض نتائج الطلاب وتصديرها.</p>
+      <div class="field">
+        <input type="password" id="adminPinInput" class="input" placeholder="أدخل كلمة المرور" style="text-align:center;letter-spacing:4px;font-weight:800;">
+      </div>
+      <button class="btn btn-primary btn-full" id="adminUnlockBtn">دخول للوحة النتائج</button>
+    </div>
+
+    <div id="adminDashboard" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;color:var(--primary-dark);">سجل درجات الطلاب <span class="badge-lock">قراءة فقط — غير قابل للتعديل</span></h2>
+            <p style="margin:2px 0 0;color:var(--muted);font-size:12.5px;">كل محاولة مرتبطة بكود تحقق لمنع التلاعب بالدرجات.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="exportCsvBtn">📥 تصدير CSV (Excel)</button>
+            <button class="btn btn-outline" id="adminLockBtn">قفل اللوحة</button>
+          </div>
+        </div>
+
+        <div class="stat-row" style="margin-bottom:12px;">
+          <div class="stat-chip"><strong id="admTotal">0</strong><span>عدد المحاولات</span></div>
+          <div class="stat-chip"><strong id="admAvg">0%</strong><span>متوسط الدرجات</span></div>
+          <div class="stat-chip"><strong id="admBest">0%</strong><span>أعلى درجة</span></div>
+        </div>
+
+        <div class="field">
+          <input type="text" id="adminSearch" class="input" placeholder="ابحث باسم الطالب...">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>اسم الطالب</th>
+                <th>النوع / النطاق</th>
+                <th>الدرجة</th>
+                <th>النسبة</th>
+                <th>كود التحقق</th>
+                <th>التاريخ والوقت</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 6px;color:var(--primary-dark);">☁️ ربط الدرجات السحابي (Google Sheets) — اختياري</h3>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">عشان أي طالب يدخل من أي موبايل (أندرويد أو آيفون أو كمبيوتر) ودرجته توصل عندك مباشرة من غير ما يقدر يعدّلها، الصق رابط <strong>Google Apps Script Web App</strong> هنا:</p>
+        <div class="field">
+          <label for="sheetUrlInput">رابط Web App (اختياري)</label>
+          <input type="url" id="sheetUrlInput" class="input" placeholder="https://script.google.com/macros/s/.../exec" dir="ltr">
+        </div>
+        <div class="field">
+          <label for="newPinInput">تغيير كلمة مرور المشرف (اختياري)</label>
+          <input type="password" id="newPinInput" class="input" placeholder="اتركه فارغاً للإبقاء على الحالية">
+        </div>
+        <button class="btn btn-accent" id="saveSettingsBtn">حفظ الإعدادات</button>
+
+        <details style="margin-top:12px;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--primary);font-size:13px;">اضغط هنا لنسخ كود Google Apps Script الجاهز (10 أسطر فقط)</summary>
+          <div class="code-box" id="appsScriptCode">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var d = JSON.parse(e.postData.contents);
+  sheet.appendRow([new Date(), d.name, d.scope, d.score + "/" + d.total, d.percent + "%", d.hash]);
+  return ContentService.createTextOutput(JSON.stringify({ok: true})).setMimeType(ContentService.MimeType.JSON);
+}</div>
+          <button class="btn btn-soft" id="copyScriptBtn" style="font-size:12.5px;padding:7px 12px;">نسخ الكود</button>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Confirm Submit Modal -->
+<div class="modal-backdrop hidden" id="confirmModal">
+  <div class="modal-box">
+    <h3>تأكيد تسليم الامتحان</h3>
+    <p id="confirmModalMsg" style="margin:0;color:var(--muted);font-size:14px;">هل أنت متأكد من إنهاء الامتحان وحفظ النتيجة؟</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="cancelSubmitBtn">رجوع للأسئلة</button>
+      <button class="btn btn-primary" id="confirmSubmitBtn">نعم، سلّم الامتحان</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ========== QUESTION BANK (Grounded in all 8 Lectures + Final Review) ==========
+const QUESTIONS = [
+  // Lecture 1: Population Basics
+  {
+    id: 1, lec: "1", lecName: "م1: علم السكان", type: "اختياري", trap: false,
+    q: "الجهة المركزية المسؤولة عن إجراء التعداد العام للسكان في مصر هي:",
+    options: ["وزارة التنمية المحلية", "الجهاز المركزي للتعبئة العامة والإحصاء", "مجلس الوزراء فقط", "وزارة الصحة والسكان"],
+    ans: 1,
+    exp: "وفقاً لضابط مركزية الإجراء، يتولى الجهاز المركزي للتعبئة العامة والإحصاء إجراء التعداد في مصر حتى لا تتضارب الأرقام."
+  },
+  {
+    id: 2, lec: "1", lecName: "م1: علم السكان", type: "صح/غلط", trap: true,
+    q: "«السجل السكاني» يُغني تماماً عن إجراء التعداد العام للسكان لأنه يسجل البيانات باستمرار.",
+    options: ["صح", "خطأ"],
+    ans: 1,
+    exp: "خطأ! السجل السكاني نظام متطور ومكلف جداً، ولكنه لا يُغني عن التعداد العام للسكان."
+  },
+  {
+    id: 3, lec: "1", lecName: "م1: علم السكان", type: "صح/غلط", trap: true,
+    q: "يُعد «عدم مركزية إجراء التعداد» من الشروط الأساسية لنجاح التعداد العام للسكان.",
+    options: ["صح", "خطأ"],
+    ans: 1,
+    exp: "خطأ (فخ نفي)! الشرط الصحيح هو «مركزية إجراء التعداد» عبر جهة حكومية واحدة."
+  },
+  {
+    id: 4, lec: "1", lecName: "م1: علم السكان", type: "اختياري", trap: false,
+    q: "الهدف من التعداد الذي يعتبره «صورة فوتوغرافية» للسكان في لحظة زمنية معينة هو:",
+    options: ["الهدف المتحرك", "الهدف الساكن", "المسح الديموغرافي", "الأساس النظري"],
+    ans: 1,
+    exp: "الهدف الساكن = صورة فوتوغرافية لحظية؛ أما الهدف المتحرك = نقطة في سلسلة زمنية لمعرفة اتجاهات التغير."
+  },
+  {
+    id: 5, lec: "1", lecName: "م1: علم السكان", type: "اختياري", trap: false,
+    q: "حصر الأشخاص بحسب مكان إقامتهم المعتاد (وليس مكان تواجدهم الفعلي لحظة العد) يُعرف بـ:",
+    options: ["الأساس الفعلي", "الأساس النظري", "العمر الوسيط", "الإحصاءات الحيوية"],
+    ans: 1,
+    exp: "الأساس النظري يعتمد على مكان الإقامة المعتاد ويمتاز بالواقعية، بينما الفعلي يعتمد على التواجد لحظة العد."
+  },
+  {
+    id: 6, lec: "1", lecName: "م1: علم السكان", type: "صح/غلط", trap: true,
+    q: "تُحسب نسبة الإناث من خلال المعادلة: (عدد الإناث ÷ إجمالي السكان) × 1000.",
+    options: ["صح", "خطأ"],
+    ans: 1,
+    exp: "خطأ (فخ رقم)! نضرب في 100 وليس 1000 لحساب نسبة الإناث ونسبة الذكور ونسبة النوع."
+  },
+  {
+    id: 7, lec: "1", lecName: "م1: علم السكان", type: "اختياري", trap: false,
+    q: "إذا كان عدد الذكور 40 مليوناً وعدد الإناث 60 مليوناً، فإن «نسبة النوع» تساوي:",
+    options: ["40", "60", "66.66", "150"],
+    ans: 2,
+    exp: "نسبة النوع = (عدد الذكور ÷ عدد الإناث) × 100 = (40 ÷ 60) × 100 = 66.66 ذكر لكل 100 أنثى."
+  },
+  {
+    id: 8, lec: "1", lecName: "م1: علم السكان", type: "اختياري", trap: false,
+    q: "مجموع نسب جميع الفئات العمرية في «الهرم السكاني» يساوي:",
+    options: ["50%", "100%", "105%", "1000"],
+    ans: 1,
+    exp: "يمثل الهرم السكاني إجمالي السكان عمراً ونوعاً، لذا فمجموع جميع النسب فيه يساوي 100%."
+  },
+  {
+    id: 9, lec: "1", lecName: "م1: علم السكان", type: "اختياري", trap: false,
+    q: "في أي عام عُقد مؤتمر القاهرة الدولي الشهير للسكان والتنمية؟",
+    options: ["1974", "1984", "1994", "2000"],
+    ans: 2,
+    exp: "مؤتمر القاهرة الدولي للسكان والتنمية عُقد عام 1994 (بينما بوخارست 1974 وريو 1992)."
+  },
+
+  // Lecture 2: Egypt Population & Policy
+  {
+    id: 10, lec: "2", lecName: "م2: السكان في مصر", type: "اختياري", trap: false,
+    q: "تنشأ المشكلة السكانية عندما يكون معدل النمو السكاني:",
+    options: ["أقل من النمو الاقتصادي", "مساوياً للنمو الاقتصادي", "أكبر من معدل النمو الاقتصادي", "مساوياً لصفر"],
+    ans: 2,
+    exp: "المشكلة السكانية تحدث عندما يسبق النمو السكاني النمو الاقتصادي فتعجز الموارد عن تلبية الحاجات."
+  },
+  {
+    id: 11, lec: "2", lecName: "م2: السكان في مصر", type: "صح/غلط", trap: true,
+    q: "يتسم السكان في مصر بالتوزيع الجغرافي المتوازن على كامل مساحة الجمهورية.",
+    options: ["صح", "خطأ"],
+    ans: 1,
+    exp: "خطأ! يتركز سكان مصر في نحو 7.8% فقط من المساحة (وادي النيل والدلتا)."
+  },
+  {
+    id: 12, lec: "2", lecName: "م2: السكان في مصر", type: "اختياري", trap: false,
+    q: "بلغ عدد سكان مصر في تعداد عام 2017 نحو:",
+    options: ["72.6 مليون نسمة", "85.0 مليون نسمة", "94.8 مليون نسمة", "106.0 مليون نسمة"],
+    ans: 2,
+    exp: "تعداد 2006 = 72.6 مليون، وتعداد 2017 = 94.8 مليون نسمة."
+  },
+  {
+    id: 13, lec: "2", lecName: "م2: السكان في مصر", type: "صح/غلط", trap: true,
+    q: "يُعد «الفهم الصحيح للدين» من أسباب ارتفاع معدل المواليد في مصر.",
+    options: ["صح", "خطأ"],
+    ans: 1,
+    exp: "خطأ (فخ امتحان شهير)! السبب الحقيقي هو «عدم الفهم الصحيح للدين» والخلط بين تنظيم النسل وتحديده."
+  },
+  {
+    id: 14, lec: "2", lecName: "م2: السكان في مصر", type: "صح/غلط", trap: true,
+    q: "انخفاض معدل وفيات الأطفال الرضع يدفع الأسرة في مصر لإنجاب عدد أكبر من الأطفال.",
+    options: ["صح", "خطأ"],
+    ans: 1,
+    exp: "خطأ! الصحيح هو «ارتفاع» وفيات الرضع لأنه يولّد شعوراً بعدم الاطمئنان لبقائهم أحياء."
+  },
+  {
+    id: 15, lec: "2", lecName: "م2: السكان في مصر", type: "اختياري", trap: false,
+    q: "بلغت نسبة الأمية في مصر وفق تعداد 2017 نحو:",
+    options: ["50%", "39%", "29.33%", "25.8%"],
+    ans: 3,
+    exp: "تراجعت الأمية من 50% (1986) إلى 39% (1996) إلى 29.33% (2006) ثم 25.8% عام 2017."
+  },
+  {
+    id: 16, lec: "2", lecName: "م2: السكان في مصر", type: "صح/غلط", trap: true,
+    q: "من المبادئ الأساسية للسياسة السكانية في مصر استخدام الإجهاض والتعقيم كوسائل لتنظيم الأسرة.",
+    options: ["صح", "خطأ"],
+    ans: 1,
+    exp: "خطأ! ينص المبدأ الثاني بوضوح على «عدم استخدام الإجهاض أو التعقيم» كوسيلة لتنظيم الأسرة."
+  },
+  {
+    id: 17, lec: "2", lecName: "م2: السكان في مصر", type: "صح/غلط", trap: true,
+    q: "تقر السياسة السكانية في مصر حق الأسرة في الهجرة والانتقال داخل البلاد وخارجها.",
+    options: ["صح", "خطأ"],
+    ans: 0,
+    exp: "صح! حق الهجرة والانتقال من المبادئ الـ 11 الأساسية للسياسة السكانية في مصر."
+  },
+  {
+    id: 18, lec: "2", lecName: "م2: السكان في مصر", type: "اختياري", trap: false,
+    q: "ارتفعت نسبة الفقر في مصر من 20.7% عام 2008 لتصل عام 2019 إلى:",
+    options: ["24.5%", "27.8%", "32.5%", "40.2%"],
+    ans: 2,
+    exp: "وفقاً لبيانات المحاضرة الثانية، ارتفع الفقر من 20.7% (2008) إلى 32.5% (2019)."
+  },
+
+  // Lecture 3: Population & Development
+  {
+    id: 19, lec: "3", lecName: "م3: السكان والتنمية", type: "اختياري", trap: false,
+    q: "يرى توماس مالتس أن السكان يزدادون وفق متوالية:",
+    options: ["حسابية (1، 2، 3، 4)", "هندسية (1، 2، 4، 8، 16)", "ثابتة لا تتغير", "متناقصة"],
+    ans: 1,
+    exp: "السكان يزيدون بمتوالية هندسية (يتضاعفون كل 25 سنة)، بينما الغذاء بمتوالية حسابية."
+  },
+  {
+    id: 20, lec: "3", lecName: "م3: السكان والتنمية", type: "صح/غلط", trap: true,
+    q: "تُعد الحروب والأوبئة والمجاعات من «الموانع الواقية» عند مالتس.",
+    options: ["صح", "خطأ"],
+    ans: 1,
+    exp: "خطأ! الحروب والأوبئة والمجاعات «موانع إيجابية» تقضي على الزيادة فعلاً؛ أما الواقية فمثل تأخر الزواج."
+  },
+  {
+    id: 21, lec: "3", lecName: "م3: السكان والتنمية", type: "اختياري", trap: true,
+    q: "من أبرز الانتقادات التي وُجهت لنظرية مالتس أنه:",
+    options: ["بالغ في دور التكنولوجيا", "افترض ثبات الخبرة الفنية والتكنولوجية", "توقع ارتفاع مستوى المعيشة", "رفض دور الغذاء"],
+    ans: 1,
+    exp: "مالتس افترض ثبات التكنولوجيا فأغفل قدرتها الهائلة على مضاعفة الإنتاج الغذائي."
+  },
+  {
+    id: 22, lec: "3", lecName: "م3: السكان والتنمية", type: "اختياري", trap: false,
+    q: "تتميز «المرحلة الثانية» في نظرية التحول الديموجرافي بـ:",
+    options: ["ارتفاع المواليد والوفيات معاً", "انخفاض الوفيات مع بقاء المواليد مرتفعة", "انخفاض المواليد والوفيات معاً", "تجاوز الوفيات للمواليد"],
+    ans: 1,
+    exp: "المرحلة الثانية هي مرحلة الانفجار السكاني بسبب انخفاض الوفيات (تحسن الطب) مع بقاء المواليد مرتفعة."
+  },
+  {
+    id: 23, lec: "3", lecName: "م3: السكان والتنمية", type: "اختياري", trap: false,
+    q: "يتكون دليل التنمية البشرية (HDI) من ثلاثة مكونات هي: الصحة، والتعليم، و:",
+    options: ["الهجرة", "الدخل (متوسط نصيب الفرد)", "الكثافة السكانية", "المساحة الجغرافية"],
+    ans: 1,
+    exp: "مكونات HDI الثلاثة: الصحة (توقع الحياة)، التعليم (الأمية والقيد)، والدخل."
+  },
+  {
+    id: 24, lec: "3", lecName: "م3: السكان والتنمية", type: "اختياري", trap: false,
+    q: "استهدفت الأهداف الإنمائية للألفية (MDGs - 2000) تخفيض وفيات الأطفال دون الخامسة بمقدار:",
+    options: ["النصف", "الثلثين", "ثلاثة أرباع", "الربع"],
+    ans: 1,
+    exp: "وفيات الأطفال دون الخامسة = الثلثين (4)، بينما وفيات الأمهات = ثلاثة أرباع (5)."
+  },
+
+  // Lectures 4-6: Environment & Ecology
+  {
+    id: 25, lec: "4", lecName: "م4–6: البيئة والمشكلات", type: "اختياري", trap: false,
+    q: "الفطريات والبكتيريا في النظام الإيكولوجي تُصنَّف ضمن الكائنات:",
+    options: ["المنتجة", "المستهلكة", "المحللة (المفككة)", "غير الحية"],
+    ans: 2,
+    exp: "النباتات = منتجة، الإنسان والحيوان = مستهلكة، الفطريات والبكتيريا = محللة."
+  },
+  {
+    id: 26, lec: "4", lecName: "م4–6: البيئة والمشكلات", type: "اختياري", trap: false,
+    q: "رائد مدرسة «الإمكانية» البيئية التي ترى الإنسان قوة فاعلة مخيرة هو:",
+    options: ["ابن خلدون", "أرسطو", "هيبوقراط", "فيدال دو لابلاش"],
+    ans: 3,
+    exp: "أرسطو وهيبوقراط وابن خلدون = المدرسة الحتمية؛ فيدال دو لابلاش = المدرسة الإمكانية."
+  },
+  {
+    id: 27, lec: "4", lecName: "م4–6: البيئة والمشكلات", type: "صح/غلط", trap: false,
+    q: "يُعد التشاؤم من البومة وقتلها مثالاً على العادات والخرافات الضارة بالبيئة.",
+    options: ["صح", "خطأ"],
+    ans: 0,
+    exp: "صح! البومة تلعب دوراً بيئياً مهماً في القضاء على القوارض والآفات."
+  },
+  {
+    id: 28, lec: "4", lecName: "م4–6: البيئة والمشكلات", type: "صح/غلط", trap: false,
+    q: "تنتج دول الشمال المتقدمة نحو 90% من النفايات السامة على مستوى العالم.",
+    options: ["صح", "خطأ"],
+    ans: 0,
+    exp: "صح! كما يستهلك الفرد في الدول المتقدمة 4 أمثال ما يستهلكه الفرد في الدول النامية."
+  },
+
+  // Lecture 7: Pollution & Climate
+  {
+    id: 29, lec: "7", lecName: "م7: التلوث والمناخ", type: "اختياري", trap: false,
+    q: "تبلغ نسبة غاز النيتروجين في الهواء النقي نحو:",
+    options: ["21%", "50%", "78%", "90%"],
+    ans: 2,
+    exp: "الهواء النقي يتكون أساساً من 78% نيتروجين و21% أكسجين."
+  },
+  {
+    id: 30, lec: "7", lecName: "م7: التلوث والمناخ", type: "صح/غلط", trap: false,
+    q: "يحفظ الاحتباس الحراري الطبيعي متوسط حرارة الأرض عند +15°C بدلاً من -18°C.",
+    options: ["صح", "خطأ"],
+    ans: 0,
+    exp: "صح! الظاهرة الطبيعية ضرورية للحياة، لكن المشكلة في زيادة الغازات الدفيئة بسبب النشاط البشري."
+  },
+  {
+    id: 31, lec: "7", lecName: "م7: التلوث والمناخ", type: "اختياري", trap: false,
+    q: "المركبات الرئيسية المسؤولة عن تآكل طبقة الأوزون في الستراتوسفير هي:",
+    options: ["الأكسجين والنيتروجين", "الكلوروفلوروكربون (CFCs) والهالونات", "ثاني أكسيد الكربون فقط", "بخار الماء"],
+    ans: 1,
+    exp: "CFCs والهالونات تفتت الأوزون، وزيادة الأشعة فوق البنفسجية (ب) بنسبة 2% تضر المناعة والعيون والمحاصيل."
+  },
+  {
+    id: 32, lec: "7", lecName: "م7: التلوث والمناخ", type: "صح/غلط", trap: true,
+    q: "الجفاف يُعد تغيراً مناخياً دائماً لا تعود بعده خصوبة التربة أبداً.",
+    options: ["صح", "خطأ"],
+    ans: 1,
+    exp: "خطأ! ذكرت المحاضرة أن الجفاف أمر «وقتي» تعود الخصوبة بعده مع سقوط الأمطار."
+  },
+
+  // Lecture 8: Human Rights
+  {
+    id: 33, lec: "8", lecName: "م8: حقوق الإنسان", type: "اختياري", trap: true,
+    q: "الحق في بيئة نظيفة والتنمية المستدامة ينتمي إلى حقوق الإنسان من الجيل:",
+    options: ["الأول", "الثاني", "الثالث (الأحدث)", "الرابع"],
+    ans: 2,
+    exp: "الأول: المدنية والسياسية | الثاني: الاقتصادية والاجتماعية | الثالث: البيئية والثقافية والتنموية."
+  },
+  {
+    id: 34, lec: "8", lecName: "م8: حقوق الإنسان", type: "صح/غلط", trap: false,
+    q: "يُعد «مبدأ سيادة الدولة» من أبرز المعوقات التي تحول دون الحماية الدولية لحقوق الإنسان.",
+    options: ["صح", "خطأ"],
+    ans: 0,
+    exp: "صح! مبدأ سيادة الدولة يُعد أكبر عائق عملي أمام التدخل الدولي لحماية حقوق الإنسان."
+  },
+  {"id": 35, "lec": "1", "lecName": "م1: علم السكان", "type": "اختياري", "trap": false, "q": "تشمل الخصائص «الديموغرافية» للسكان في تعريف علم السكان:", "options": ["المستوى التعليمي والحالة الزواجية", "الحالة العملية والنشاط المهني", "النوع (ذكور وإناث) والعمر", "الدخل الشهري ومحل الإقامة"], "ans": 2, "exp": "الديموغرافية = النوع والعمر | الاجتماعية = التعليم والحالة الزواجية | الاقتصادية = العمل والنشاط المهني."},
+  {"id": 36, "lec": "1", "lecName": "م1: علم السكان", "type": "اختياري", "trap": false, "q": "المستوى التعليمي والحالة الزواجية يُصنَّفان ضمن الخصائص:", "options": ["الديموغرافية", "الاجتماعية", "الاقتصادية", "الجغرافية"], "ans": 1, "exp": "الخصائص الاجتماعية تشمل المستوى التعليمي والحالة الزواجية."},
+  {"id": 37, "lec": "1", "lecName": "م1: علم السكان", "type": "اختياري", "trap": false, "q": "عوامل التغير (النمو السكاني) الرئيسية الثلاثة هي:", "options": ["الخصوبة، الوفيات، والهجرة", "الزراعة، الصناعة، والتجارة", "التعليم، الصحة، والدخل", "المناخ، التربة، والمياه"], "ans": 0, "exp": "النمو السكاني يتأثر بثلاثة عوامل رئيسية: المواليد (الخصوبة)، الوفيات، والهجرة."},
+  {"id": 38, "lec": "1", "lecName": "م1: علم السكان", "type": "صح/غلط", "trap": true, "q": "تُجرى «المسوح الديموغرافية» على جميع أفراد الدولة دون استثناء.", "options": ["صح", "خطأ"], "ans": 1, "exp": "خطأ! المسح الديموغرافي يُجرى على «عينة محدودة» من السكان بأسلوب الاستقصاء عبر استمارة بحث."},
+  {"id": 39, "lec": "1", "lecName": "م1: علم السكان", "type": "اختياري", "trap": false, "q": "تُسجَّل المواليد أحياء والوفيات والزواج والطلاق يومياً ضمن مصدر:", "options": ["التعداد العام", "الإحصاءات الحيوية", "المسوح الديموغرافية", "الهرم السكاني"], "ans": 1, "exp": "الإحصاءات الحيوية هي تسجيل الأحداث الحيوية الأربعة: المواليد أحياء، الوفيات، الزواج، والطلاق."},
+  {"id": 40, "lec": "1", "lecName": "م1: علم السكان", "type": "اختياري", "trap": false, "q": "الضابط الذي يربط بيانات التعداد بلحظة «منتصف ليلة العد» يُسمى:", "options": ["دورية التعداد", "شمول التعداد", "آنية التعداد", "مركزية التعداد"], "ans": 2, "exp": "آنية التعداد تعني ربط جميع البيانات بلحظة زمنية واحدة محددة وهي منتصف ليلة العد."},
+  {"id": 41, "lec": "1", "lecName": "م1: علم السكان", "type": "اختياري", "trap": false, "q": "تبلغ «نسبة النوع الطبيعية» عند الميلاد تقريباً:", "options": ["95 ذكراً لكل 100 أنثى", "100 ذكر لكل 100 أنثى", "105 ذكور لكل 100 أنثى", "120 ذكراً لكل 100 أنثى"], "ans": 2, "exp": "نسبة النوع عند الميلاد حوالي 105 ذكور لكل 100 أنثى، ثم تتغير بسبب طول عمر الإناث وهجرة الذكور."},
+  {"id": 42, "lec": "1", "lecName": "م1: علم السكان", "type": "اختياري", "trap": false, "q": "إذا كان «العمر الوسيط» في مجتمع ما صغيراً، فهذا يدل على أنه مجتمع:", "options": ["عجوز وكبير السن", "فتي وشاب", "متناقص سكانياً", "منخفض الخصوبة"], "ans": 1, "exp": "العمر الوسيط يقسم السكان لنصفين (50% أكبر، 50% أصغر)؛ صغره = مجتمع فتي وشاب."},
+  {"id": 43, "lec": "1", "lecName": "م1: علم السكان", "type": "صح/غلط", "trap": false, "q": "الأساس «الفعلي» في التعداد يمتاز بالبساطة لكن قد يكون مضللاً بسبب وجود زائرين غير مقيمين.", "options": ["صح", "خطأ"], "ans": 0, "exp": "صح! لأنه يعدّ الأفراد حسب مكان تواجدهم فعلاً لحظة العد، فيختلط المقيمون بالزائرين."},
+  {"id": 44, "lec": "2", "lecName": "م2: السكان في مصر", "type": "اختياري", "trap": false, "q": "يتركز سكان مصر فوق مساحة لا تتجاوز تقريباً من مساحة الجمهورية:", "options": ["7.8%", "25%", "50%", "70%"], "ans": 0, "exp": "يتركز سكان مصر في نحو 7.8% فقط من المساحة (وادي النيل والدلتا)."},
+  {"id": 45, "lec": "2", "lecName": "م2: السكان في مصر", "type": "اختياري", "trap": false, "q": "وفق تعداد 2017، بلغت نسبة السكان الذين أعمارهم أقل من 15 سنة في مصر:", "options": ["26.8%", "34.2%", "48.4%", "61.9%"], "ans": 1, "exp": "في 2017: أقل من 15 سنة = 34.2% | الشباب (15–29) = 26.8% | سن العمل = 61.9% | فوق 65 = 3.9%."},
+  {"id": 46, "lec": "2", "lecName": "م2: السكان في مصر", "type": "اختياري", "trap": false, "q": "بلغت نسبة الذكور إلى الإناث في تعداد مصر عام 2017:", "options": ["51.6% ذكور و48.4% إناث", "48.4% ذكور و51.6% إناث", "50% ذكور و50% إناث", "60% ذكور و40% إناث"], "ans": 0, "exp": "في تعداد 2017 بلغت نسبة الذكور 51.6% والإناث 48.4% (نسبة النوع 106/100)."},
+  {"id": 47, "lec": "2", "lecName": "م2: السكان في مصر", "type": "اختياري", "trap": false, "q": "تعيش أعلى نسبة من المصريين بالخارج (وفق وزارة الخارجية) في:", "options": ["أوروبا", "الأمريكتين", "الدول العربية", "آسيا وأستراليا"], "ans": 2, "exp": "65.8% من المصريين بالخارج (6.2 مليون من أصل 9.5 مليون) يعيشون في الدول العربية."},
+  {"id": 48, "lec": "2", "lecName": "م2: السكان في مصر", "type": "اختياري", "trap": false, "q": "أي المحافظات التالية هي الأعلى سكاناً في مصر؟", "options": ["جنوب سيناء", "الوادي الجديد", "القاهرة", "مطروح"], "ans": 2, "exp": "أعلى محافظات مصر سكاناً: القاهرة (10.1%) تليها الجيزة (9.1%) ثم الشرقية (7.6%)."},
+  {"id": 49, "lec": "2", "lecName": "م2: السكان في مصر", "type": "اختياري", "trap": false, "q": "أقل محافظات مصر من حيث نسبة السكان هي:", "options": ["الدقهلية", "جنوب سيناء", "البحيرة", "الجيزة"], "ans": 1, "exp": "الأقل سكاناً: جنوب سيناء (0.1%)، ثم الوادي الجديد (0.3%)، ثم البحر الأحمر ومطروح (0.4%)."},
+  {"id": 50, "lec": "2", "lecName": "م2: السكان في مصر", "type": "اختياري", "trap": false, "q": "يؤدي «الزواج المبكر بين الإناث» إلى ارتفاع المواليد لأنه يسبب:", "options": ["انخفاض معدل الوفيات", "إطالة فترة الحياة الإنجابية للمرأة", "ارتفاع نسبة التعليم", "تحسن مستوى المعيشة"], "ans": 1, "exp": "كلما تزوجت الفتاة مبكراً زادت سنوات قدرتها على الإنجاب داخل الزواج."},
+  {"id": 51, "lec": "2", "lecName": "م2: السكان في مصر", "type": "اختياري", "trap": false, "q": "بلغ معدل البطالة في مصر في تعداد عام 2017 نحو:", "options": ["8.9%", "9.3%", "12%", "23.1%"], "ans": 2, "exp": "البطالة 10.7% (1986) ← 8.9% (1996) ← 9.3% (2006) ← 12% (2017)، ثم 10.6% ربع أول 2018."},
+  {"id": 52, "lec": "2", "lecName": "م2: السكان في مصر", "type": "صح/غلط", "trap": false, "q": "تصل نسبة المتعطلين عن العمل في مصر ممن أعمارهم أقل من 30 سنة إلى نحو 90%.", "options": ["صح", "خطأ"], "ans": 0, "exp": "صح! نحو 90% من المتعطلين في مصر من الشباب دون سن الثلاثين."},
+  {"id": 53, "lec": "2", "lecName": "م2: السكان في مصر", "type": "اختياري", "trap": false, "q": "استهدفت الخطة الاستراتيجية للسكان (2007–2012) خفض معدل الخصوبة إلى:", "options": ["1.5 طفل/امرأة", "2.4 طفل/امرأة", "3.8 طفل/امرأة", "5 أطفال/امرأة"], "ans": 1, "exp": "استهدفت خطة 2007–2012 خفض الخصوبة إلى 2.4 طفل/امرأة ورفع الاتجاه نحو طفلين من 60% إلى 75%."},
+  {"id": 54, "lec": "2", "lecName": "م2: السكان في مصر", "type": "صح/غلط", "trap": true, "q": "تعتمد السياسة السكانية في مصر على العقوبات المالية الصارمة بدلاً من الحوافز الإيجابية.", "options": ["صح", "خطأ"], "ans": 1, "exp": "خطأ! من مبادئها الـ 11 استخدام «الحوافز الإيجابية» وليس العقوبات."},
+  {"id": 55, "lec": "2", "lecName": "م2: السكان في مصر", "type": "اختياري", "trap": false, "q": "أعلى نسبة مساحة عشوائيات إلى إجمالي الكتلة العمرانية سُجّلت في محافظة:", "options": ["القاهرة", "سوهاج", "الإسكندرية", "مطروح"], "ans": 1, "exp": "أعلى نسبة مساحة: سوهاج (71.1%)، الشرقية (69.5%)، بني سويف (65.3%). بينما الأكبر بالفدان: الإسكندرية (20.1 ألف)."},
+  {"id": 56, "lec": "2", "lecName": "م2: السكان في مصر", "type": "صح/غلط", "trap": false, "q": "يتجاوز عدد سكان المناطق العشوائية في مصر 16 مليون نسمة.", "options": ["صح", "خطأ"], "ans": 0, "exp": "صح! يقطن العشوائيات أكثر من 16 مليون نسمة وتمثل نحو 39% من الكتلة العمرانية."},
+  {"id": 57, "lec": "2", "lecName": "م2: السكان في مصر", "type": "اختياري", "trap": false, "q": "بلغت نسبة النساء في مصر اللاتي يعرفن وسائل تنظيم الأسرة مقابل من استخدمنها:", "options": ["99.9% يعرفن مقابل 60% استخدمن", "60% يعرفن مقابل 99.9% استخدمن", "50% يعرفن مقابل 50% استخدمن", "80% يعرفن مقابل 80% استخدمن"], "ans": 0, "exp": "فجوة المعرفة والاستخدام من أبرز تحديات المستقبل: 99.9% يعرفن الوسائل لكن 60% فقط استخدمنها."},
+  {"id": 58, "lec": "2", "lecName": "م2: السكان في مصر", "type": "صح/غلط", "trap": false, "q": "بلغت نسبة النساء في الإدارة العليا بمصر عام 2017 نحو 15.9%.", "options": ["صح", "خطأ"], "ans": 0, "exp": "صح! ومشاركة الإناث في القوى العاملة بلغت 24.2% عام 2016."},
+  {"id": 59, "lec": "3", "lecName": "م3: السكان والتنمية", "type": "اختياري", "trap": false, "q": "ينمو الغذاء وفق نظرية مالتس تبعاً لمتوالية:", "options": ["هندسية (1، 2، 4، 8)", "حسابية (1، 2، 3، 4، 5)", "أسية سريعة", "ثابتة"], "ans": 1, "exp": "الغذاء يزيد وفق متوالية حسابية (قانون تناقص الغلة)، بينما السكان بمتوالية هندسية."},
+  {"id": 60, "lec": "3", "lecName": "م3: السكان والتنمية", "type": "اختياري", "trap": false, "q": "من «الموانع الواقية» التي اقترحها مالتس لخفض المواليد إرادياً:", "options": ["الحروب", "الأوبئة", "المجاعات", "تأخر سن الزواج أو الامتناع عنه"], "ans": 3, "exp": "الموانع الواقية إرادية (تأخير الزواج/الامتناع)، أما الحروب والأوبئة والمجاعات فهي موانع إيجابية."},
+  {"id": 61, "lec": "3", "lecName": "م3: السكان والتنمية", "type": "صح/غلط", "trap": false, "q": "يتضاعف سكان الدول النامية كل 48 سنة تقريباً مقارنة بنحو 360 سنة في الدول المتقدمة.", "options": ["صح", "خطأ"], "ans": 0, "exp": "صح! معدل نمو الدول النامية 1.5% (كل 48 سنة) والمتقدمة 0.2% (كل 360 سنة)."},
+  {"id": 62, "lec": "3", "lecName": "م3: السكان والتنمية", "type": "اختياري", "trap": false, "q": "في أي مرحلة من التحول الديموجرافي تتجاوز الوفياتُ المواليدَ في بعض الدول المتقدمة؟", "options": ["المرحلة الأولى", "المرحلة الثانية", "المرحلة الثالثة", "المرحلة الرابعة"], "ans": 3, "exp": "في بعض الدول المتقدمة تظهر مرحلة رابعة تتجاوز فيها الوفيات معدل المواليد."},
+  {"id": 63, "lec": "3", "lecName": "م3: السكان والتنمية", "type": "اختياري", "trap": false, "q": "المؤشر الذي يُقاس لتمثيل عنصر «الصحة» في دليل التنمية البشرية (HDI) هو:", "options": ["عدد المستشفيات", "توقع الحياة عند الميلاد", "معدل المواليد", "نسبة الإناث"], "ans": 1, "exp": "الصحة تُقاس بتوقع الحياة عند الميلاد، والتعليم بالأمية والقيد، والدخل بمتوسط نصيب الفرد."},
+  {"id": 64, "lec": "3", "lecName": "م3: السكان والتنمية", "type": "اختياري", "trap": false, "q": "استهدفت الأهداف الإنمائية للألفية (2000) خفض وفيات الأمهات بمقدار:", "options": ["النصف", "الثلث", "الثلثين", "ثلاثة أرباع"], "ans": 3, "exp": "وفيات الأمهات = ثلاثة أرباع (هدف 5)، وفيات الأطفال دون الخامسة = الثلثين (هدف 4)."},
+  {"id": 65, "lec": "3", "lecName": "م3: السكان والتنمية", "type": "اختياري", "trap": false, "q": "بلغ عدد الدول التي وقّعت على الأهداف الإنمائية للألفية عام 2000 نحو:", "options": ["50 دولة", "100 دولة", "186 دولة", "210 دول"], "ans": 2, "exp": "شاركت 186 دولة في قمة الألفية عام 2000 لإقرار الأهداف الثمانية."},
+  {"id": 66, "lec": "3", "lecName": "م3: السكان والتنمية", "type": "صح/غلط", "trap": false, "q": "تنظر «التنمية البشرية» إلى الإنسان باعتباره هدف التنمية نفسه لا مجرد وسيلة للإنتاج.", "options": ["صح", "خطأ"], "ans": 0, "exp": "صح! التنمية البشرية هي توسيع الخيارات المتاحة للناس بحيث يكون الإنسان هو الهدف."},
+  {"id": 67, "lec": "3", "lecName": "م3: السكان والتنمية", "type": "اختياري", "trap": false, "q": "يتحسن مستوى المعيشة وفق القاعدة الذهبية للتنمية عندما يكون:", "options": ["الاستهلاك أكبر من الإنتاج", "زيادة الإنتاج والتنمية أكبر من الاستهلاك", "السكان أكبر من الموارد", "الإنتاج مساوياً لصفر"], "ans": 1, "exp": "زيادة الإنتاج والتنمية > الاستهلاك = تحسن مستوى المعيشة."},
+  {"id": 68, "lec": "3", "lecName": "م3: السكان والتنمية", "type": "صح/غلط", "trap": false, "q": "تُصنَّف نظرية التحول الديموجرافي على أنها نظرية «تفاؤلية» عكس نظرية مالتس التشاؤمية.", "options": ["صح", "خطأ"], "ans": 0, "exp": "صح! مالتس تشاؤمي (مجاعات وحروب)، بينما التحول الديموجرافي تفاؤلي (استقرار منخفض مع التنمية)."},
+  {"id": 69, "lec": "4", "lecName": "م4–6: البيئة والمشكلات", "type": "اختياري", "trap": false, "q": "يغطي الماء تقريباً من مساحة سطح الكرة الأرضية:", "options": ["ربع (1/4)", "نصف (1/2)", "أربعة أخماس (4/5)", "خمس (1/5)"], "ans": 2, "exp": "وفق المحاضرة الرابعة يغطي الماء نحو أربعة أخماس (4/5) مساحة الأرض."},
+  {"id": 70, "lec": "4", "lecName": "م4–6: البيئة والمشكلات", "type": "اختياري", "trap": false, "q": "أي المراحل التالية في علاقة الإنسان بالبيئة شهدت ظهور «النفايات الغريبة» والتلوث الخطير؟", "options": ["جمع الثمار", "الصيد واكتشاف النار", "الزراعة والاستقرار", "الثورة الصناعية"], "ans": 3, "exp": "الزراعة شهدت بداية النفايات الطبيعية، بينما الثورة الصناعية أحدثت النفايات الغريبة."},
+  {"id": 71, "lec": "4", "lecName": "م4–6: البيئة والمشكلات", "type": "اختياري", "trap": false, "q": "المدرسة الفكرية التي ترى أن البيئة تتحكم تماماً في الإنسان وأنه مخلوق مسيّر هي:", "options": ["الحتمية البيئية", "الإمكانية", "التوافيقية (الاحتمالية)", "البيئة الذاتية"], "ans": 0, "exp": "الحتمية (أرسطو، هيبوقراط، ابن خلدون): البيئة مسيطرة والإنسان مسيّر."},
+  {"id": 72, "lec": "4", "lecName": "م4–6: البيئة والمشكلات", "type": "اختياري", "trap": false, "q": "الأنظمة البيئية «المغلقة» تتبادل مع محيطها الخارجي:", "options": ["المادة والطاقة معاً", "الطاقة فقط دون المادة", "المادة فقط دون الطاقة", "لا تتبادل أي شيء"], "ans": 1, "exp": "النظام المفتوح يتبادل المادة والطاقة؛ أما المغلق فيتبادل الطاقة فقط دون المادة."},
+  {"id": 73, "lec": "4", "lecName": "م4–6: البيئة والمشكلات", "type": "اختياري", "trap": false, "q": "من الأسباب الاقتصادية لتلوث البيئة أن كثيراً من الموارد الطبيعية تُعد:", "options": ["ملكية خاصة مرتفعة السعر", "ملكية عامة مشاعة بتعريفة صفر", "سلعاً محدودة التداول", "موارد متجددة بالكامل"], "ans": 1, "exp": "الملكية العامة المشاعة بتعريفة صفر + غياب التكلفة البيئية الخارجية يدفعان لإساءة استخدام الموارد."},
+  {"id": 74, "lec": "4", "lecName": "م4–6: البيئة والمشكلات", "type": "اختياري", "trap": false, "q": "يستهلك الفرد في الدول المتقدمة من الموارد مقارنة بالفرد في الدول النامية نحو:", "options": ["نصف الكمية", "نفس الكمية", "4 أمثال", "20 مثلاً"], "ans": 2, "exp": "يستهلك الفرد في الدول المتقدمة نحو 4 أمثال ما يستهلكه الفرد في الدول النامية."},
+  {"id": 75, "lec": "4", "lecName": "م4–6: البيئة والمشكلات", "type": "اختياري", "trap": false, "q": "يتكون الفيروس أساساً من مادة وراثية (DNA أو RNA) محاطة بـ:", "options": ["جدار خشبي", "غطاء بروتيني", "غلاف زجاجي", "ألياف معدنية"], "ans": 1, "exp": "تركيب الفيروس المذكور في المحاضرة السادسة: مادة وراثية DNA/RNA + غطاء بروتيني."},
+  {"id": 76, "lec": "4", "lecName": "م4–6: البيئة والمشكلات", "type": "صح/غلط", "trap": false, "q": "تتسبب الأمراض المعدية في نحو 17 مليون وفاة سنوياً على مستوى العالم.", "options": ["صح", "خطأ"], "ans": 0, "exp": "صح! هذا الرقم ورد صراحة في المحاضرة السادسة ضمن المشكلات الصحية."},
+  {"id": 77, "lec": "7", "lecName": "م7: التلوث والمناخ", "type": "اختياري", "trap": false, "q": "إدخال مواد غريبة على البيئة مثل مبيدات د.د.ت (DDT) يُعد مثالاً على التغير:", "options": ["الكمي فقط", "الكيفي", "الطبيعي المؤقت", "البصري"], "ans": 1, "exp": "التغير الكيفي يعني إضافة عنصر أو مركب غريب غير موجود طبيعياً مثل مبيدات DDT."},
+  {"id": 78, "lec": "7", "lecName": "م7: التلوث والمناخ", "type": "اختياري", "trap": false, "q": "السيارات والطائرات تُعد من مصادر تلوث الهواء:", "options": ["الطبيعية المؤقتة", "الصناعية الثابتة", "الصناعية المتحركة", "البحرية"], "ans": 2, "exp": "المصانع ومحطات الكهرباء = ثابتة | السيارات والطائرات = متحركة | العواصف = طبيعية مؤقتة."},
+  {"id": 79, "lec": "7", "lecName": "م7: التلوث والمناخ", "type": "صح/غلط", "trap": false, "q": "زيادة الأشعة فوق البنفسجية (ب) بنسبة 2% فقط نتيجة تآكل الأوزون تضر المناعة والعيون والمحاصيل.", "options": ["صح", "خطأ"], "ans": 0, "exp": "صح! تضر المناعة والعيون وتقلل إنتاج الخضروات وفول الصويا."},
+  {"id": 80, "lec": "7", "lecName": "م7: التلوث والمناخ", "type": "اختياري", "trap": false, "q": "أي النفايات التالية تحتوي على معادن ثقيلة مسرطنة مثل الرصاص والزئبق؟", "options": ["القمامة الورقية", "النفايات الإلكترونية", "المخلفات الزراعية", "الأتربة الطبيعية"], "ans": 1, "exp": "النفايات الإلكترونية خطيرة لأنها تحتوي على معادن ثقيلة مسرطنة كالرصاص والزئبق."},
+  {"id": 81, "lec": "7", "lecName": "م7: التلوث والمناخ", "type": "اختياري", "trap": false, "q": "يعتمد على التنوع البيولوجي نحو كم من الاقتصاد العالمي ونحو كم من حاجات الفقراء؟", "options": ["10% و20%", "40% و90%", "60% و30%", "90% و40%"], "ans": 1, "exp": "40% من الاقتصاد العالمي و90% من احتياجات الفقراء تعتمد على التنوع البيولوجي."},
+  {"id": 82, "lec": "7", "lecName": "م7: التلوث والمناخ", "type": "اختياري", "trap": false, "q": "من النتائج الغريبة للتغيرات المناخية «سقوط النيازك الجليدية» التي قد تُحدث ثقوباً باتساع:", "options": ["10 سم", "1.5 متر", "10 أمتار", "50 متراً"], "ans": 1, "exp": "ذُكر في المحاضرة السابعة أن النيازك الجليدية قد تحدث ثقوباً باتساع 1.5م في البيوت والسيارات."},
+  {"id": 83, "lec": "7", "lecName": "م7: التلوث والمناخ", "type": "صح/غلط", "trap": false, "q": "تقلصت الأرفف الجليدية في القطب الشمالي بنسبة تصل إلى 90% بسبب التغيرات المناخية.", "options": ["صح", "خطأ"], "ans": 0, "exp": "صح! هذه النسبة مذكورة ضمن النتائج الثمانية للتغيرات المناخية في المحاضرة السابعة."},
+  {"id": 84, "lec": "8", "lecName": "م8: حقوق الإنسان", "type": "اختياري", "trap": false, "q": "الحقوق المدنية والسياسية (الحريات الفردية والمشاركة) تنتمي إلى الجيل:", "options": ["الأول", "الثاني", "الثالث", "الرابع"], "ans": 0, "exp": "الجيل الأول (الأقدم) = المدنية والسياسية | الثاني = الاقتصادية والاجتماعية | الثالث = البيئية والتنموية."},
+  {"id": 85, "lec": "8", "lecName": "م8: حقوق الإنسان", "type": "اختياري", "trap": false, "q": "الحق في العمل والتعليم والصحة والسكن ينتمي إلى حقوق الإنسان من الجيل:", "options": ["الأول", "الثاني", "الثالث", "لا ينتمي لحقوق الإنسان"], "ans": 1, "exp": "الحقوق الاقتصادية والاجتماعية تمثل الجيل الثاني لحقوق الإنسان."},
+  {"id": 86, "lec": "8", "lecName": "م8: حقوق الإنسان", "type": "صح/غلط", "trap": false, "q": "حقوق الإنسان «متأصلة» في كل فرد، فلا تُشترى ولا تُورث ولا يُسمح بالتنازل عنها.", "options": ["صح", "خطأ"], "ans": 0, "exp": "صح! من خصائصها الخمس: متأصلة، عالمية، ثابتة وغير قابلة للتصرف، غير قابلة للتجزئة، ومتطورة."},
+  {"id": 87, "lec": "8", "lecName": "م8: حقوق الإنسان", "type": "اختياري", "trap": false, "q": "الركنان الأساسيان اللذان تقوم عليهما حقوق الإنسان هما:", "options": ["الثروة والقوة", "الكرامة الإنسانية والمساواة الكاملة", "السياسة والاقتصاد", "الهجرة والجنسية"], "ans": 1, "exp": "الكرامة الإنسانية + المساواة الكاملة بين البشر هما ركنا حقوق الإنسان."},
+  {"id": 88, "lec": "8", "lecName": "م8: حقوق الإنسان", "type": "صح/غلط", "trap": true, "q": "حقوق الإنسان «قابلة للتجزئة»، أي يمكن للدولة اختيار بعضها وإلغاء البعض الآخر بحرية.", "options": ["صح", "خطأ"], "ans": 1, "exp": "خطأ! من خصائصها الأساسية أنها «غير قابلة للتجزئة» ومترابطة معاً."},
+  {"id": 89, "lec": "8", "lecName": "م8: حقوق الإنسان", "type": "اختياري", "trap": false, "q": "الحق في الحياة والحرية والأمن والتملك يُصنَّف ضمن الحقوق:", "options": ["الطبيعية", "التجارية", "المؤقتة", "الإقليمية"], "ans": 0, "exp": "الحقوق الطبيعية: الحياة، الحرية، الأمن، التملك، المساواة، الخصوصية، الإجراءات القانونية المنصفة."},
+  {"id": 90, "lec": "8", "lecName": "م8: حقوق الإنسان", "type": "صح/غلط", "trap": false, "q": "تُعد «تعهدات الدول الشكلية» وتضارب المؤسسات الدولية من المعوقات التي تواجه الحماية الدولية لحقوق الإنسان.", "options": ["صح", "خطأ"], "ans": 0, "exp": "صح! وهي من ضمن المعوقات الثمانية المذكورة في المحاضرة الثامنة."}
+];
+
+// ========== VERBATIM ESSAY QUESTIONS ==========
+const ESSAYS = [
+  {
+    q: "السؤال الأول: اذكر تعريف علم السكان مع ذكر تفاصيل هذا التعريف؟",
+    a: `<strong>تعريف علم السكان:</strong> هو العلم الذي يتناول بالدراسة والبحث حجم السكان، وتوزيعهم، وخصائصهم، وما يطرأ على ذلك من تغير، وعوامل هذا التغير، ثم أسباب هذا التغير والنتائج المترتبة عليه.<br>
+    <strong>تفاصيل التعريف:</strong><br>
+    • <strong>حجم السكان:</strong> عدد السكان الموجودين في منطقة ما في لحظة معينة.<br>
+    • <strong>توزيع السكان:</strong> مدى انتشارهم في مساحة معينة في لحظة معينة، أي الانتشار الجغرافي بين أجزاء وتقسيمات الدولة الإدارية أو بين المناطق الريفية والحضرية.<br>
+    • <strong>خصائص السكان (3 أنواع):</strong> ديموغرافية (الجنس والعمر)، اجتماعية (المستوى التعليمي والحالة الزواجية)، اقتصادية (الحالة العملية والنشاط الاقتصادي والمهني).<br>
+    • <strong>التغير السكاني:</strong> عبارة عن النمو أو التناقص في حجم السكان الكلي أو أحد مكوناته خلال فترة زمنية معينة.<br>
+    • <strong>عوامل التغير (النمو السكاني):</strong> (1) الخصوبة، (2) الوفيات، (3) الهجرة.`
+  },
+  {
+    q: "السؤال الثاني: ما هي مصادر البيانات السكانية؟",
+    a: `تتعدد مصادر البيانات السكانية وتنقسم إلى أربعة مصادر رئيسية:<br>
+    1. التعداد العام للسكان.<br>
+    2. الإحصاءات الحيوية.<br>
+    3. السجل السكاني.<br>
+    4. المسوح الديموغرافية.`
+  },
+  {
+    q: "السؤال الثالث: اذكر تعريف التعداد العام للسكان؟",
+    a: `<strong>التعداد العام للسكان:</strong> يقصد به معرفة عدد سكان الدولة في لحظة زمنية معينة، ويُنظر إليه باعتباره أكبر عملية إحصائية يمكن أن تجري في أي دولة حيث إنه يشمل كل فرد في المجتمع.`
+  },
+  {
+    q: "السؤال الرابع: ما هي أهداف التعداد العام للسكان؟",
+    a: `للتعداد العام للسكان هدفان رئيسيان:<br>
+    • <strong>الهدف الأول (هدف ساكن):</strong> حيث يمكن اعتبار التعداد بمثابة أخذ صورة فوتوغرافية للمجتمع السكاني في لحظة زمنية معينة.<br>
+    • <strong>الهدف الثاني (هدف متحرك):</strong> حيث يعتبر كل تعداد نقطة في سلسلة زمنية لمعرفة اتجاهات المتغيرات الديموغرافية زمنياً.`
+  },
+  {
+    q: "السؤال الخامس (والتاسع): ما هي أهم الضوابط أو الخواص أو الشروط الواجب توافرها لإجراء التعداد العام للسكان؟",
+    a: `1. <strong>مركزية إجراء التعداد:</strong> أي وجود جهة أو هيئة تشرف على إجراء التعداد، وهي في مصر (الجهاز المركزي للتعبئة العامة والإحصاء).<br>
+    2. <strong>آنية التعداد:</strong> أي أن يكتمل التعداد عند لحظة زمنية معينة.<br>
+    3. <strong>شمول التعداد:</strong> أي يجب أن يشمل كل شخص حي وقت التعداد.<br>
+    4. <strong>دورية التعداد:</strong> بمعنى إجراء التعداد بصفة دورية كل خمس أو عشر سنوات.<br>
+    5. <strong>وحدة التعداد:</strong> وهي الفرد، أي أن يتضمن بيانات لكل فرد في المجتمع.<br>
+    6. <strong>الحدود الجغرافية:</strong> يجب تحديد المنطقة الجغرافية التي يشملها التعداد.`
+  },
+  {
+    q: "السؤال السادس: ما هي أسس إجراء التعداد العام للسكان؟",
+    a: `• <strong>أ) الأساس الفعلي:</strong> يتم بمقتضاه حصر الأشخاص بحسب المكان المتواجدين فيه فعلاً لحظة العد، بصرف النظر عما إذا كانوا من المقيمين الدائمين أو زائرين. (يمتاز بالبساطة، لكن قد يكون مضللاً لوجود غير المقيمين).<br>
+    • <strong>ب) الأساس النظري:</strong> هو حصر السكان الذين يتواجدون لحظة العد بحسب مكان إقامتهم المعتاد. (يمتاز بالواقعية).`
+  },
+  {
+    q: "السؤال السابع: عرّف كلاً من: العمر الوسيط، المسوح الديموغرافية، الهرم السكاني؟",
+    a: `• <strong>(أ) العمر الوسيط:</strong> هو العمر الذي يكون نصف عدد السكان أكبر سناً منه، والنصف الآخر أصغر سناً منه. فإذا كان صغيراً يدل على أن المجتمع فتي وشاب، أما إن كان كبيراً فيدل على أن المجتمع كبير وعجوز.<br>
+    • <strong>(ب) المسوح الديموغرافية:</strong> هي أحد مصادر البيانات السكانية، والهدف منها الحصول على معلومات إحصائية محددة، وتُجرى على عينة محدودة من السكان بأسلوب الاستقصاء عن طريق تصميم استمارة تحوي أسئلة معينة.<br>
+    • <strong>(ج) الهرم السكاني:</strong> يُعنى به تكوين السكان من حيث العمر والنوع، ويوضح النسبة المئوية في كل فئة عمرية من إجمالي عدد السكان، ويكون مجموع نسب الفئات العمرية فيه مائة في المائة (100%).`
+  },
+  {
+    q: "السؤال الثامن: ما هي أسباب ارتفاع المواليد في مصر مع الشرح؟",
+    a: `1. <strong>ارتفاع القيمة الاجتماعية والاقتصادية للطفل:</strong> مع انخفاض تكلفة تنشئته، خاصة في الريف وبين السكان الأقل مستوى في التعليم والأكثر فقراً.<br>
+    2. <strong>الزواج المبكر بين الإناث:</strong> حيث يؤدي ذلك إلى طول فترة الحياة الإنجابية للمرأة.<br>
+    3. <strong>ارتفاع معدل وفيات الأطفال الرضع:</strong> يدفع الأسرة لإنجاب أكبر عدد من الأطفال تحت تأثير عدم الاطمئنان لبقاء عدد مناسب أحياء.<br>
+    4. <strong>نظرة المجتمع للمرأة:</strong> انخفاض التعليم وعدم الالتحاق بسوق العمل المناسب يجعل دورها قاصراً على المنزل والإنجاب.<br>
+    5. <strong>العادات والتقاليد السائدة في المجتمع:</strong> حيث لا يزال الإنجاب المبكر والمتعدد صمام الأمان للمرأة خاصة في الأرياف.<br>
+    6. <strong>استمرار ثقافة تفضيل إنجاب الذكور على الإناث:</strong> وخاصة في الريف.<br>
+    7. <strong>عدم الفهم الصحيح للدين:</strong> حيث يُفهم تنظيم النسل خطأً على أنه تحديد للنسل.`
+  }
+];
+
+// ========== STORAGE HELPERS (safe try/catch) ==========
+const KEY_RESULTS = "env_exam_results_v1";
+const KEY_SETTINGS = "env_exam_settings_v1";
+
+function loadResults() {
+  try {
+    const raw = localStorage.getItem(KEY_RESULTS);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) { return []; }
+}
+function saveResults(arr) {
+  try { localStorage.setItem(KEY_RESULTS, JSON.stringify(arr)); } catch (e) {}
+}
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem(KEY_SETTINGS);
+    return raw ? JSON.parse(raw) : { pin: "2025", sheetUrl: "" };
+  } catch (e) { return { pin: "2025", sheetUrl: "" }; }
+}
+function saveSettings(obj) {
+  try { localStorage.setItem(KEY_SETTINGS, JSON.stringify(obj)); } catch (e) {}
+}
+
+function makeHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return "ENV-" + (h >>> 0).toString(16).toUpperCase().padStart(8, "0");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+// ========== APP STATE ==========
+let state = {
+  mode: "exam",
+  name: "",
+  scopeLabel: "",
+  questions: [],
+  answers: {},
+  current: 0,
+  timerSec: 0,
+  timerId: null,
+  adminUnlocked: false
+};
+
+// ========== NAVIGATION ==========
+const views = {
+  home: document.getElementById("viewHome"),
+  exam: document.getElementById("viewExam"),
+  result: document.getElementById("viewResult"),
+  essay: document.getElementById("viewEssay"),
+  admin: document.getElementById("viewAdmin")
+};
+
+function switchView(name) {
+  Object.values(views).forEach(v => v.classList.add("hidden"));
+  views[name].classList.remove("hidden");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (name === "home" || name === "exam" || name === "result") document.getElementById("navHome").classList.add("active");
+  if (name === "essay") document.getElementById("navEssay").classList.add("active");
+  if (name === "admin") {
+    document.getElementById("navAdmin").classList.add("active");
+    renderAdminState();
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("navHome").addEventListener("click", () => {
+  if (state.timerId) {
+    clearInterval(state.timerId);
+    state.timerId = null;
+  }
+  switchView("home");
+});
+document.getElementById("navEssay").addEventListener("click", () => switchView("essay"));
+document.getElementById("navAdmin").addEventListener("click", () => switchView("admin"));
+
+
+
+// Init counts & essays
+document.getElementById("totalBankCount").textContent = QUESTIONS.length;
+
+const ESSAY_KEYWORDS = [
+  ["حجم", "توزيع", "خصائص", "ديموغرافي", "اجتماعي", "اقتصادي", "تغير", "خصوبة", "وفيات", "هجرة"],
+  ["تعداد", "إحصاءات حيوية", "سجل سكاني", "مسوح"],
+  ["عدد سكان", "لحظة زمنية", "إحصائية", "كل فرد"],
+  ["ساكن", "فوتوغرافي", "متحرك", "سلسلة زمنية"],
+  ["مركزية", "آنية", "شمول", "دورية", "وحدة", "فرد", "حدود جغرافية"],
+  ["فعلي", "تواجد", "بسيط", "نظري", "إقامة", "واقعي"],
+  ["عمر وسيط", "نصف", "فتي", "عجوز", "عينة", "استمارة", "هرم", "عمر", "نوع", "100"],
+  ["قيمة", "الطفل", "زواج مبكر", "وفيات", "الرضع", "نظرة", "المرأة", "عادات", "تقاليد", "ذكور", "دين"]
+];
+
+function renderEssays() {
+  const c = document.getElementById("essayContainer");
+  c.innerHTML = ESSAYS.map((e, i) => `
+    <div class="essay-item">
+      <button class="essay-head" type="button" data-idx="${i}">
+        <span>${e.q}</span>
+        <span>${i === 0 ? "−" : "+"}</span>
+      </button>
+      <div class="essay-body ${i === 0 ? "" : "hidden"}">
+        <div class="field" style="margin-bottom:8px;">
+          <label for="essayInput-${i}" style="font-size:12.5px;color:var(--muted);">اكتب إجابتك بأسلوبك (اختياري — التقييم بالأفكار الأساسية مش بالنص الحرفي):</label>
+          <textarea id="essayInput-${i}" class="input" rows="3" placeholder="اكتب إجابتك هنا..." style="resize:vertical;"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn btn-primary essay-check-btn" data-idx="${i}" style="padding:8px 14px;font-size:13px;">تقييم الأفكار الأساسية</button>
+          <button type="button" class="btn btn-soft essay-toggle-ans" data-idx="${i}" style="padding:8px 14px;font-size:13px;">إظهار الإجابة النموذجية</button>
+        </div>
+        <div id="essayEval-${i}" class="review-expl hidden" style="margin-bottom:10px;"></div>
+        <div id="essayModel-${i}" class="hidden" style="background:#f4f9f8;border:1px solid #cce0dd;border-radius:8px;padding:10px 12px;">${e.a}</div>
+      </div>
+    </div>
+  `).join("");
+
+  c.querySelectorAll(".essay-head").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const body = btn.nextElementSibling;
+      const isHidden = body.classList.toggle("hidden");
+      btn.lastElementChild.textContent = isHidden ? "+" : "−";
+    });
+  });
+
+  c.querySelectorAll(".essay-toggle-ans").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const model = document.getElementById("essayModel-" + btn.dataset.idx);
+      const isHidden = model.classList.toggle("hidden");
+      btn.textContent = isHidden ? "إظهار الإجابة النموذجية" : "إخفاء الإجابة النموذجية";
+    });
+  });
+
+  c.querySelectorAll(".essay-check-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      const text = (document.getElementById("essayInput-" + idx).value || "").trim();
+      const box = document.getElementById("essayEval-" + idx);
+      if (!text) {
+        showToast("اكتب إجابتك الأول عشان نقيم الأفكار الأساسية");
+        return;
+      }
+      const norm = text.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[ً-ٟ]/g, "");
+      const kws = ESSAY_KEYWORDS[idx] || [];
+      const found = [];
+      const missed = [];
+      kws.forEach(k => {
+        const kn = k.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+        if (norm.includes(kn)) found.push(k);
+        else missed.push(k);
+      });
+      const pct = kws.length ? Math.round((found.length / kws.length) * 100) : 0;
+      box.classList.remove("hidden");
+      box.style.background = pct >= 60 ? "var(--ok-bg)" : "var(--accent-light)";
+      box.style.color = pct >= 60 ? "var(--ok)" : "#92400e";
+      box.innerHTML = `<strong>تغطية الأفكار الأساسية: ${pct}%</strong> (${found.length} من ${kws.length} فكرة مفتاحية)<br>` +
+        (found.length ? `✅ <strong>نقاط ذكرتها:</strong> ${found.join(" • ")}<br>` : "") +
+        (missed.length ? `💡 <strong>نقاط يُفضّل إضافتها:</strong> ${missed.join(" • ")}` : "🎉 ممتاز! غطيت كل الأفكار الرئيسية بأسلوبك!");
+    });
+  });
+}
+renderEssays();
+
+// ========== START EXAM ==========
+function startExam() {
+  const name = document.getElementById("studentName").value.trim();
+  if (!name) {
+    showToast("اكتب اسمك الأول عشان تبدأ الامتحان وتسجل درجتك!");
+    document.getElementById("studentName").focus();
+    return;
+  }
+  const filterVal = document.getElementById("lectureFilter").value;
+  const scopeSelect = document.getElementById("lectureFilter");
+  const scopeLabel = scopeSelect.options[scopeSelect.selectedIndex].text;
+
+  let filtered = filterVal === "ALL" ? [...QUESTIONS] : QUESTIONS.filter(q => q.lec === filterVal);
+  state.name = name;
+  state.scopeLabel = scopeLabel;
+  state.questions = filtered;
+  state.answers = {};
+  state.current = 0;
+
+  if (state.timerId) clearInterval(state.timerId);
+  state.timerSec = Math.min(3600, Math.max(300, filtered.length * 40));
+  updateTimerUI();
+  document.getElementById("hudTimer").classList.remove("hidden");
+  state.timerId = setInterval(() => {
+    state.timerSec--;
+    updateTimerUI();
+    if (state.timerSec <= 0) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+      showToast("انتهى وقت الامتحان — تم التسليم تلقائياً");
+      finishExam();
+    }
+  }, 1000);
+
+  document.getElementById("hudStudent").textContent = "الطالب: " + state.name;
+  renderQuestion();
+  switchView("exam");
+}
+
+function updateTimerUI() {
+  const m = String(Math.floor(state.timerSec / 60)).padStart(2, "0");
+  const s = String(state.timerSec % 60).padStart(2, "0");
+  document.getElementById("hudTimer").textContent = `⏱ ${m}:${s}`;
+}
+
+document.getElementById("startExamBtn").addEventListener("click", startExam);
+
+// ========== RENDER QUESTION ==========
+function renderQuestion() {
+  const q = state.questions[state.current];
+  const total = state.questions.length;
+  document.getElementById("hudProgressText").textContent = `سؤال ${state.current + 1} من ${total}`;
+  document.getElementById("progressBar").style.width = `${Math.round(((state.current + 1) / total) * 100)}%`;
+
+  document.getElementById("qLecture").textContent = q.lecName;
+  document.getElementById("qType").textContent = q.type;
+  document.getElementById("qTrap").classList.toggle("hidden", !q.trap);
+  document.getElementById("qText").textContent = `${state.current + 1}. ${q.q}`;
+
+  const keys = ["أ", "ب", "ج", "د"];
+  const list = document.getElementById("optionsList");
+  const chosen = state.answers[q.id];
+
+  list.innerHTML = q.options.map((opt, idx) => `
+    <button type="button" class="opt-btn ${chosen === idx ? "chosen" : ""}" data-idx="${idx}">
+      <span class="opt-key">${keys[idx]}</span>
+      <span>${opt}</span>
+    </button>
+  `).join("");
+
+  list.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      state.answers[q.id] = idx;
+      renderQuestion();
+    });
+  });
+
+
+
+  document.getElementById("prevBtn").disabled = state.current === 0;
+  document.getElementById("nextBtn").classList.toggle("hidden", state.current === total - 1);
+
+  // Dots
+  const dots = document.getElementById("qDots");
+  dots.innerHTML = state.questions.map((item, idx) => {
+    const cls = idx === state.current ? "current" : (state.answers[item.id] !== undefined ? "answered" : "");
+    return `<button type="button" class="q-dot ${cls}" data-go="${idx}">${idx + 1}</button>`;
+  }).join("");
+  dots.querySelectorAll(".q-dot").forEach(d => {
+    d.addEventListener("click", () => {
+      state.current = Number(d.dataset.go);
+      renderQuestion();
+    });
+  });
+}
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (state.current > 0) { state.current--; renderQuestion(); }
+});
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (state.current < state.questions.length - 1) { state.current++; renderQuestion(); }
+});
+
+// Submit confirmation modal
+document.getElementById("submitExamBtn").addEventListener("click", () => {
+  const answered = Object.keys(state.answers).length;
+  const total = state.questions.length;
+  const left = total - answered;
+  document.getElementById("confirmModalMsg").textContent =
+    left > 0
+      ? `أجبت على ${answered} من ${total} سؤال (متبقي ${left} سؤال بدون إجابة). هل تريد تسليم الامتحان وحفظ النتيجة الآن؟`
+      : `ممتاز! أجبت على كل الأسئلة (${total}). هل تريد تسليم الامتحان وحفظ درجتك الآن؟`;
+  document.getElementById("confirmModal").classList.remove("hidden");
+});
+document.getElementById("cancelSubmitBtn").addEventListener("click", () => {
+  document.getElementById("confirmModal").classList.add("hidden");
+});
+document.getElementById("confirmSubmitBtn").addEventListener("click", () => {
+  document.getElementById("confirmModal").classList.add("hidden");
+  finishExam();
+});
+
+// ========== FINISH & GRADE ==========
+async function finishExam() {
+  if (state.timerId) {
+    clearInterval(state.timerId);
+    state.timerId = null;
+  }
+
+  let score = 0;
+  const byLec = {};
+  state.questions.forEach(q => {
+    if (!byLec[q.lecName]) byLec[q.lecName] = { ok: 0, total: 0 };
+    byLec[q.lecName].total++;
+    if (state.answers[q.id] === q.ans) {
+      score++;
+      byLec[q.lecName].ok++;
+    }
+  });
+
+  const total = state.questions.length;
+  const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+  const timestamp = new Date().toLocaleString("ar-EG");
+  const hash = makeHash(`${state.name}|${score}|${total}|${Date.now()}`);
+
+  const record = {
+    name: state.name,
+    scope: state.scopeLabel,
+    score,
+    total,
+    percent,
+    hash,
+    timestamp
+  };
+
+  // Append-only save (no edit UI!)
+  const all = loadResults();
+  all.unshift(record);
+  saveResults(all);
+
+  // Render result banner
+  document.getElementById("resPercent").textContent = percent + "%";
+  document.getElementById("resFraction").textContent = `${score} / ${total}`;
+  document.getElementById("resGrade").textContent =
+    percent >= 90 ? "🎉 ممتاز جداً! أداء بطل" :
+    percent >= 80 ? "👏 جيد جداً! قربت من التقفيل" :
+    percent >= 65 ? "👍 جيد — راجع الأفخاخ الحمراء" :
+    percent >= 50 ? "⚠️ مقبول — محتاج مراجعة تانية" :
+    "📘 راجع الدليل الشامل وجرّب تاني";
+  document.getElementById("resStudentLine").textContent = `الطالب: ${state.name}`;
+  document.getElementById("resHash").textContent = hash;
+  document.getElementById("resTime").textContent = timestamp;
+
+  // Optional Google Sheet sync
+  const settings = loadSettings();
+  const syncEl = document.getElementById("resSyncStatus");
+  if (settings.sheetUrl && settings.sheetUrl.startsWith("https://")) {
+    syncEl.textContent = "⏳ جاري الإرسال للسجل السحابي...";
+    try {
+      await fetch(settings.sheetUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(record)
+      });
+      syncEl.textContent = "☁️ تم الحفظ محلياً + إرساله للسجل السحابي";
+    } catch (e) {
+      syncEl.textContent = "💾 تم الحفظ محلياً (تعذر الاتصال بالسحابة)";
+    }
+  } else {
+    syncEl.textContent = "✅ تم تسجيل النتيجة بنجاح";
+  }
+
+  // Breakdown bars
+  document.getElementById("resBreakdown").innerHTML = Object.entries(byLec).map(([lec, d]) => {
+    const p = Math.round((d.ok / d.total) * 100);
+    return `
+      <div class="bar-row">
+        <div class="bar-lbl">${lec}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${p>=75?'var(--ok)':p>=50?'var(--accent)':'var(--bad)'};"></div></div>
+        <div class="bar-val">${d.ok}/${d.total} (${p}%)</div>
+      </div>
+    `;
+  }).join("");
+
+  // Detailed review
+  document.getElementById("resReviewList").innerHTML = state.questions.map((q, idx) => {
+    const chosen = state.answers[q.id];
+    const ok = chosen === q.ans;
+    return `
+      <div class="review-item ${ok ? "ok" : "bad"}">
+        <div style="font-weight:700;margin-bottom:4px;">${ok ? "✅" : "❌"} ${idx + 1}. ${q.q}</div>
+        <div style="font-size:13px;color:var(--muted);">
+          إجابتك: <strong>${chosen !== undefined ? q.options[chosen] : "بدون إجابة"}</strong>
+          ${ok ? "" : ` • الإجابة الصحيحة: <strong style="color:var(--ok);">${q.options[q.ans]}</strong>`}
+        </div>
+        <div class="review-expl">💡 <strong>التوضيح:</strong> ${q.exp}</div>
+      </div>
+    `;
+  }).join("");
+
+  switchView("result");
+}
+
+document.getElementById("retakeBtn").addEventListener("click", startExam);
+document.getElementById("backHomeBtn").addEventListener("click", () => switchView("home"));
+
+// ========== ADMIN PANEL ==========
+function renderAdminState() {
+  document.getElementById("adminLockCard").classList.toggle("hidden", state.adminUnlocked);
+  document.getElementById("adminDashboard").classList.toggle("hidden", !state.adminUnlocked);
+  if (state.adminUnlocked) {
+    renderAdminTable();
+    const s = loadSettings();
+    document.getElementById("sheetUrlInput").value = s.sheetUrl || "";
+  }
+}
+
+document.getElementById("adminUnlockBtn").addEventListener("click", () => {
+  const input = document.getElementById("adminPinInput").value.trim();
+  const s = loadSettings();
+  if (input === (s.pin || "2025")) {
+    state.adminUnlocked = true;
+    document.getElementById("adminPinInput").value = "";
+    renderAdminState();
+    showToast("تم فتح لوحة النتائج بنجاح");
+  } else {
+    showToast("كلمة المرور غير صحيحة");
+  }
+});
+
+document.getElementById("adminLockBtn").addEventListener("click", () => {
+  state.adminUnlocked = false;
+  renderAdminState();
+});
+
+document.getElementById("adminSearch").addEventListener("input", renderAdminTable);
+
+function renderAdminTable() {
+  const query = document.getElementById("adminSearch").value.trim().toLowerCase();
+  const all = loadResults();
+  const filtered = query
+    ? all.filter(r => r.name.toLowerCase().includes(query))
+    : all;
+
+  document.getElementById("admTotal").textContent = all.length;
+  if (all.length > 0) {
+    const avg = Math.round(all.reduce((s, r) => s + r.percent, 0) / all.length);
+    const best = Math.max(...all.map(r => r.percent));
+    document.getElementById("admAvg").textContent = avg + "%";
+    document.getElementById("admBest").textContent = best + "%";
+  } else {
+    document.getElementById("admAvg").textContent = "0%";
+    document.getElementById("admBest").textContent = "0%";
+  }
+
+  const tbody = document.getElementById("adminTableBody");
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">لا توجد نتائج مسجلة حتى الآن — ستظهر هنا تلقائياً فور تسليم أي امتحان.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><strong>${r.name}</strong></td>
+      <td>${r.scope}</td>
+      <td><strong>${r.score} / ${r.total}</strong></td>
+      <td><span class="badge-lock" style="${r.percent < 50 ? 'background:var(--bad-bg);color:var(--bad);' : ''}">${r.percent}%</span></td>
+      <td dir="ltr" style="font-family:monospace;font-size:11.5px;">${r.hash}</td>
+      <td style="font-size:11.5px;color:var(--muted);">${r.timestamp}</td>
+    </tr>
+  `).join("");
+}
+
+document.getElementById("exportCsvBtn").addEventListener("click", () => {
+  const all = loadResults();
+  if (all.length === 0) {
+    showToast("لا توجد بيانات لتصديرها حالياً");
+    return;
+  }
+  const header = ["الاسم", "النطاق", "الدرجة", "الإجمالي", "النسبة %", "كود التحقق", "التاريخ"];
+  const rows = all.map(r => [r.name, r.scope, r.score, r.total, r.percent, r.hash, r.timestamp]
+    .map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+  const csv = "\uFEFF" + [header.join(","), ...rows].join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "نتائج_امتحان_علم_البيئة.csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("تم تصدير ملف CSV بنجاح");
+});
+
+document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+  const s = loadSettings();
+  const newUrl = document.getElementById("sheetUrlInput").value.trim();
+  const newPin = document.getElementById("newPinInput").value.trim();
+  s.sheetUrl = newUrl;
+  if (newPin.length >= 4) s.pin = newPin;
+  saveSettings(s);
+  document.getElementById("newPinInput").value = "";
+  showToast("تم حفظ الإعدادات بنجاح");
+});
+
+document.getElementById("copyScriptBtn").addEventListener("click", () => {
+  const txt = document.getElementById("appsScriptCode").textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast("تم نسخ الكود!")).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+  function fallbackCopy() {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast("تم نسخ الكود!");
+  }
+});
+
+// Dedicated #admin hash route
+function checkHashRoute() {
+  if (window.location.hash === "#admin") {
+    switchView("admin");
+  }
+}
+window.addEventListener("hashchange", checkHashRoute);
+checkHashRoute();
+</script>
+</body>
+</html>
